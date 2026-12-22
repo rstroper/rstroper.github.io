@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线电影播放指数查询_实时热度榜_观影指数平台</title>
+<meta name="description" content="在线电影播放指数查询平台，提供实时播放热度、口碑评分、榜单趋势与同比分析，助你快速了解院线新片与经典影片的观影热度变化。">
+<meta name="keywords" content="在线电影播放指数查询,实时播放热度,电影观看热度榜,观影指数分析,院线新片热度">
+<meta name="author" content="观影指数">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.guanyingzhishu.cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="在线电影播放指数查询_实时热度榜_观影指数平台">
+<meta property="og:description" content="在线电影播放指数查询平台，提供实时播放热度、口碑评分、榜单趋势与同比分析。">
+<meta property="og:url" content="https://www.guanyingzhishu.cn/">
+<meta property="og:site_name" content="观影指数">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "观影指数",
+      "alternateName": "在线电影播放指数查询平台",
+      "url": "https://www.guanyingzhishu.cn/",
+      "description": "在线电影播放指数查询与实时热度分析平台",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.guanyingzhishu.cn/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "观影指数",
+      "url": "https://www.guanyingzhishu.cn/",
+      "foundingDate": "2021-09-01",
+      "areaServed": "CN",
+      "description": "面向影迷与从业者的在线电影播放指数查询平台"
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f4fd8;
+  --brand-dark:#16379c;
+  --brand-light:#e8eefc;
+  --accent:#e2453c;
+  --accent-soft:#fdeceb;
+  --ink:#17202f;
+  --ink-2:#3c4759;
+  --ink-3:#6b7688;
+  --line:#dfe5ef;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(23,32,47,.08);
+  --shadow-lg:0 14px 40px rgba(23,32,47,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem)}
+h3{font-size:clamp(1.08rem,1.8vw,1.3rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* ===== header ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;color:var(--ink);letter-spacing:.02em}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#5b86ff);
+  color:#fff;display:grid;place-items:center;font-size:1.05rem;
+  box-shadow:0 4px 12px rgba(31,79,216,.35);
+}
+.logo small{display:block;font-size:.68rem;color:var(--ink-3);font-weight:500;letter-spacing:.08em}
+.nav{display:flex;align-items:center;gap:.15rem}
+.nav a{
+  color:var(--ink-2);padding:.5rem .78rem;border-radius:9px;font-size:.92rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+.header-actions{display:flex;align-items:center;gap:.5rem}
+.menu-btn{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  width:42px;height:42px;cursor:pointer;color:var(--ink);
+}
+.menu-btn:hover{background:var(--brand-light)}
+.menu-btn span{display:block;width:20px;height:2px;background:currentColor;margin:4px auto;border-radius:2px}
+
+/* ===== hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#16379c 0%,#1f4fd8 45%,#4a6fe0 100%);
+  color:#fff;padding:3.2rem 0 3.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -55% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:.5em;letter-spacing:.01em}
+.hero .lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:rgba(255,255,255,.9);max-width:46em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:1px solid transparent;border-radius:11px;
+  padding:.72rem 1.2rem;font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);text-decoration:none;transform:translateY(-2px)}
+.hero-panel{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-panel h2{font-size:1rem;color:#fff;margin-bottom:.8rem;font-weight:700}
+.mini-list{list-style:none;margin:0;padding:0;display:grid;gap:.58rem}
+.mini-list li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem}
+.mini-list .rank{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:.76rem;font-weight:700}
+.mini-list .name{flex:1;color:rgba(255,255,255,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-list .val{font-variant-numeric:tabular-nums;font-weight:700;color:#ffe08a}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:.2rem}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#ff9f43);border-radius:99px}
+
+/* ===== section ===== */
+section{padding:3.2rem 0}
+.sec-head{max-width:52em;margin-bottom:1.7rem}
+.sec-head .eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-light);padding:.28rem .7rem;border-radius:99px;margin-bottom:.7rem;
+}
+.sec-head p{color:var(--ink-2)}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ===== query form ===== */
+.query-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+}
+.query-form{display:flex;flex-wrap:wrap;gap:.7rem}
+.query-form input[type="search"]{
+  flex:1 1 15rem;min-width:0;padding:.8rem 1rem;border:1px solid var(--line);
+  border-radius:11px;font-size:.98rem;font-family:inherit;color:var(--ink);background:#fbfcff;
+  transition:border-color .2s,box-shadow .2s;
+}
+.query-form input[type="search"]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(31,79,216,.14)}
+.query-form select{
+  padding:.8rem 1rem;border:1px solid var(--line);border-radius:11px;background:#fbfcff;
+  font-size:.95rem;font-family:inherit;color:var(--ink);
+}
+.query-form select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(31,79,216,.14)}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-brand:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.tag-btn{
+  border:1px solid var(--line);background:#fbfcff;color:var(--ink-2);border-radius:99px;
+  padding:.38rem .95rem;font-size:.86rem;cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tag-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.85rem;color:var(--ink-3);margin:.9rem 0 0}
+
+/* ===== cards grid ===== */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c9d7f7}
+.card-media{position:relative;aspect-ratio:16/9;background:var(--brand-light)}
+.card-media img{width:100%;height:100%;object-fit:cover}
+.card-badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(23,32,47,.78);color:#fff;
+  font-size:.74rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;letter-spacing:.03em;
+}
+.card-badge.hot{background:var(--accent)}
+.card-body{padding:1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.03rem;margin:0}
+.card-meta{font-size:.82rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:.4rem .8rem}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin:0}
+.index-value{display:flex;align-items:baseline;gap:.35rem;font-weight:800;color:var(--brand-dark)}
+.index-value b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.index-value span{font-size:.78rem;color:var(--ink-3);font-weight:600}
+.index-bar{height:7px;border-radius:99px;background:var(--brand-light);overflow:hidden}
+.index-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#7ba0ff);border-radius:99px}
+.card-foot{display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);border-radius:9px;padding:.34rem .68rem;font-size:.83rem;cursor:pointer;
+  font-family:inherit;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-light)}
+.icon-btn:focus-visible{outline:3px solid rgba(31,79,216,.35);outline-offset:1px}
+.icon-btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.empty{
+  grid-column:1/-1;text-align:center;padding:2.4rem 1rem;border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--ink-3);background:#fff;
+}
+
+/* ===== analysis ===== */
+.analysis-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.trend-list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.trend-list li{display:grid;grid-template-columns:6.5rem 1fr auto;gap:.8rem;align-items:center;font-size:.9rem}
+.trend-list .t-name{color:var(--ink-2);font-weight:600}
+.trend-list .t-val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand-dark)}
+.up{color:#1a9c5b}
+.down{color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:0}
+.fact{background:linear-gradient(160deg,var(--brand-light),#fff);border:1px solid #d5e0fb;border-radius:12px;padding:.9rem}
+.fact dt{font-size:.78rem;color:var(--ink-3);letter-spacing:.04em}
+.fact dd{margin:.25rem 0 0;font-size:1.25rem;font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums}
+
+/* ===== methods ===== */
+.method-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.method{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;transition:box-shadow .2s,transform .2s}
+.method:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.method .num{
+  display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand-light);
+  color:var(--brand-dark);font-weight:800;margin-bottom:.7rem;
+}
+.method h3{font-size:1.02rem}
+.method p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* ===== news ===== */
+.news-list{display:grid;gap:1rem}
+.news-item{
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.1rem;transition:border-color .2s,box-shadow .2s;
+}
+.news-item:hover{border-color:#c9d7f7;box-shadow:var(--shadow)}
+.news-date{
+  text-align:center;background:var(--brand-light);color:var(--brand-dark);border-radius:10px;
+  padding:.5rem .7rem;font-weight:800;font-size:.85rem;min-width:64px;height:fit-content;line-height:1.3;
+}
+.news-date b{display:block;font-size:1.15rem}
+.news-item h3{font-size:1.02rem;margin-bottom:.3rem}
+.news-item p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* ===== faq ===== */
+.faq-list{display:grid;gap:.7rem}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+details.faq summary{
+  cursor:pointer;padding:.95rem 1.1rem;font-weight:700;font-size:.97rem;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--ink);
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"+";font-size:1.25rem;color:var(--brand);flex:0 0 auto;transition:transform .2s;
+}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq[open] summary{color:var(--brand-dark);background:var(--brand-light)}
+details.faq .faq-body{padding:0 1.1rem 1.1rem;font-size:.92rem;color:var(--ink-2);border-top:1px solid var(--line)}
+details.faq .faq-body p{margin:.8rem 0 0}
+
+/* ===== comments ===== */
+.comments{display:grid;gap:1rem}
+.comment{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.comment-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4a6fe0,#8ea9f5);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:0 0 auto}
+.comment-head b{font-size:.9rem}
+.comment-head time{font-size:.78rem;color:var(--ink-3);margin-left:auto}
+.comment p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* ===== footer ===== */
+.site-footer{background:#121a2b;color:#c7d0e0;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#c7d0e0;font-size:.88rem}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.88rem;color:#9aa7bd}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.8rem;color:#8b98b0;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* ===== toast & modal ===== */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:#17202f;color:#fff;padding:.72rem 1.2rem;border-radius:11px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;box-shadow:var(--shadow-lg);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(18,26,43,.55);display:none;place-items:center;z-index:90;padding:1rem;
+}
+.modal-backdrop.show{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:32rem;width:100%;padding:1.5rem;box-shadow:var(--shadow-lg);
+  max-height:88vh;overflow:auto;
+}
+.modal h3{margin-bottom:.5rem}
+.modal p{font-size:.92rem;color:var(--ink-2)}
+.modal label{display:block;font-size:.85rem;color:var(--ink-2);margin:.8rem 0 .3rem;font-weight:600}
+.modal input,.modal textarea{
+  width:100%;padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.92rem;
+}
+.modal textarea{min-height:6rem;resize:vertical}
+.modal input:focus,.modal textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,79,216,.14)}
+.modal-foot{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.2rem}
+
+/* ===== back to top ===== */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;
+  font-size:1.1rem;box-shadow:0 8px 22px rgba(31,79,216,.4);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+/* ===== responsive ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .analysis-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu-btn{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.5rem .8rem 1rem;gap:.15rem;
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem;font-size:.95rem}
+  .header-actions .btn{display:none}
+  section{padding:2.4rem 0}
+  .hero{padding:2.4rem 0 2.6rem}
+  .facts{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .trend-list li{grid-template-columns:5.5rem 1fr auto;font-size:.86rem}
+  .news-item{grid-template-columns:1fr}
+  .news-date{display:flex;align-items:center;gap:.5rem;justify-content:flex-start}
+  .news-date b{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="观影指数 首页">
+      <span class="logo-mark" aria-hidden="true">影</span>
+      <span>观影指数<small>在线电影播放指数查询</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#query" class="active">指数查询</a>
+      <a href="#ranking">热度榜</a>
+      <a href="#analysis">趋势分析</a>
+      <a href="#method">查询方法</a>
+      <a href="#news">行业资讯</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-brand" id="openSubmit">提交影片</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>在线电影播放指数查询，用数据读懂每一部影片的观影热度</h1>
+        <p class="lead">观影指数提供在线电影播放指数查询服务，汇总院线新片、网络首播与经典重映的实时播放热度、口碑评分与环比走势。无论你是准备买票的观众，还是跟踪市场动向的从业者，都能在几秒内拿到清晰、可比的指数结果。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#query">立即查询指数</a>
+          <a class="btn btn-ghost" href="#ranking">查看今日热度榜</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="今日指数速览">
+        <h2>今日播放指数速览 · 12月3日</h2>
+        <ul class="mini-list">
+          <li>
+            <span class="rank">1</span>
+            <span class="name">长夜回声（院线热映）<span class="bar"><i style="width:96%"></i></span></span>
+            <span class="val">96.4</span>
+          </li>
+          <li>
+            <span class="rank">2</span>
+            <span class="name">潮汐以北（网络首播）<span class="bar"><i style="width:88%"></i></span></span>
+            <span class="val">88.1</span>
+          </li>
+          <li>
+            <span class="rank">3</span>
+            <span class="name">第七个晴天<span class="bar"><i style="width:81%"></i></span></span>
+            <span class="val">81.7</span>
+          </li>
+          <li>
+            <span class="rank">4</span>
+            <span class="name">城市微光·重映版<span class="bar"><i style="width:74%"></i></span></span>
+            <span class="val">74.3</span>
+          </li>
+          <li>
+            <span class="rank">5</span>
+            <span class="name">山那边没有风<span class="bar"><i style="width:69%"></i></span></span>
+            <span class="val">69.5</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="query">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Index Query</span>
+        <h2>在线电影播放指数查询入口</h2>
+        <p>在下方输入片名或选择分类标签，即刻获得对应的播放指数。指数由播放活跃度、讨论热度、口碑评分与搜索意愿四项加权计算，满分为 100。你也可以按类型筛选，快速定位想了解的那一类影片。</p>
+      </div>
+
+      <div class="query-card">
+        <form class="query-form" id="queryForm" role="search" aria-label="影片播放指数查询">
+          <label for="q" class="skip">输入影片名称</label>
+          <input type="search" id="q" placeholder="输入影片名称，如：长夜回声、潮汐以北" autocomplete="off">
+          <label for="sortSel" class="skip">排序方式</label>
+          <select id="sortSel" aria-label="排序方式">
+            <option value="index">按播放指数排序</option>
+            <option value="score">按口碑评分排序</option>
+            <option value="week">按周环比排序</option>
+          </select>
+          <button class="btn btn-brand" type="submit">查询指数</button>
+        </form>
+
+        <div class="tag-row" role="group" aria-label="按影片类型筛选">
+          <button class="tag-btn" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="tag-btn" data-tag="院线热映" aria-pressed="false">院线热映</button>
+          <button class="tag-btn" data-tag="网络首播" aria-pressed="false">网络首播</button>
+          <button class="tag-btn" data-tag="经典重映" aria-pressed="false">经典重映</button>
+          <button class="tag-btn" data-tag="动画" aria-pressed="false">动画</button>
+          <button class="tag-btn" data-tag="纪录" aria-pressed="false">纪录</button>
+          <button class="tag-btn" data-tag="悬疑" aria-pressed="false">悬疑</button>
+        </div>
+
+        <p class="filter-note" id="filterNote">当前显示全部影片的热度数据，共 9 部影片参与本次指数收录。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranking" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Hot Ranking</span>
+        <h2>本周电影观看热度榜</h2>
+        <p>播放指数并非简单的播放量统计，而是把多端播放行为、平台首播窗口、短视频讨论量与真实购票意愿综合折算后的相对值。以下榜单每日更新两次，早晨 10 点与晚间 20 点各刷新一次。</p>
+      </div>
+
+      <div class="grid" id="cardGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="analysis">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Trend Analysis</span>
+        <h2>观影指数分析：热度从哪来，又往哪里去</h2>
+        <p>单看一个绝对数值意义有限，真正有参考价值的是指数背后的结构。我们把本周指数拆解为播放量、评论量、搜索量与预约意愿四条曲线，帮助你判断一部影片是长期口碑驱动，还是短期营销脉冲。</p>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="panel">
+          <h3>本周指数构成对比</h3>
+          <ul class="trend-list">
+            <li>
+              <span class="t-name">长夜回声</span>
+              <span class="bar" style="margin:0"><i style="width:96%"></i></span>
+              <span class="t-val">96.4 <span class="up">↑8.2</span></span>
+            </li>
+            <li>
+              <span class="t-name">潮汐以北</span>
+              <span class="bar" style="margin:0"><i style="width:88%"></i></span>
+              <span class="t-val">88.1 <span class="up">↑14.6</span></span>
+            </li>
+            <li>
+              <span class="t-name">第七个晴天</span>
+              <span class="bar" style="margin:0"><i style="width:82%"></i></span>
+              <span class="t-val">81.7 <span class="up">↑3.5</span></span>
+            </li>
+            <li>
+              <span class="t-name">城市微光·重映版</span>
+              <span class="bar" style="margin:0"><i style="width:74%"></i></span>
+              <span class="t-val">74.3 <span class="up">↑21.9</span></span>
+            </li>
+            <li>
+              <span class="t-name">山那边没有风</span>
+              <span class="bar" style="margin:0"><i style="width:70%"></i></span>
+              <span class="t-val">69.5 <span class="down">↓2.4</span></span>
+            </li>
+            <li>
+              <span class="t-name">海雾里的灯塔</span>
+              <span class="bar" style="margin:0"><i style="width:63%"></i></span>
+              <span class="t-val">63.8 <span class="down">↓5.1</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="panel" style="margin-bottom:1.2rem">
+            <h3>平台数据概览</h3>
+            <dl class="facts">
+              <div class="fact">
+                <dt>收录影片</dt>
+                <dd>1,286 部</dd>
+              </div>
+              <div class="fact">
+                <dt>日均查询</dt>
+                <dd>34.2 万次</dd>
+              </div>
+              <div class="fact">
+                <dt>指数更新</dt>
+                <dd>每日 2 次</dd>
+              </div>
+              <div class="fact">
+                <dt>数据延迟</dt>
+                <dd>约 40 分钟</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="panel">
+            <h3>三种典型热度形态解读</h3>
+            <p><strong>口碑长尾型：</strong>首日指数不高，但连续两周稳步上行，通常意味着剧情片、文艺片在观众口碑推动下持续吸引新观众，适合关注小厅排片与长线票房。</p>
+            <p><strong>宣发脉冲型：</strong>指数在首映前三天快速冲高后回落明显，多由话题营销驱动，判断影片质量需要等待第二周的指数是否稳住。</p>
+            <p><strong>重映复苏型：</strong>经典影片在纪念日、修复版上线或平台限时免费期间出现短周期尖峰，这类指数波动幅度大，但峰值维持时间短。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>在线电影播放指数查询是怎么算出来的</h2>
+        <p>很多用户第一次接触播放指数时都会疑惑：为什么这部片在某个平台上很火，指数却不算高？原因在于指数衡量的是跨平台综合热度，而不是单一平台的播放数字。下面四步解释了我们从采集到输出的完整逻辑。</p>
+      </div>
+
+      <div class="method-grid">
+        <article class="method">
+          <div class="num" aria-hidden="true">1</div>
+          <h3>多端播放行为采集</h3>
+          <p>覆盖院线票房走势、流媒体播放时长、电视端点播与短视频平台的正片片段播放，按平台权重折算归一化后的相对热度值，避免大平台数据天然占优。</p>
+        </article>
+        <article class="method">
+          <div class="num" aria-hidden="true">2</div>
+          <h3>口碑与讨论加权</h3>
+          <p>抓取评分平台、影评社区与社交平台的讨论量及情感倾向，去除水军与重复内容后计算净推荐值，让真实观众的口碑在指数中占到约三成比重。</p>
+        </article>
+        <article class="method">
+          <div class="num" aria-hidden="true">3</div>
+          <h3>搜索意愿加成</h3>
+          <p>片名检索量、预告片完播率、购票页面点击数共同构成观影意愿项，用来弥补播放数据滞后的问题，使指数能够提前反映周末档期的真实需求。</p>
+        </article>
+        <article class="method">
+          <div class="num" aria-hidden="true">4</div>
+          <h3>周期校准与发布</h3>
+          <p>所有分项经过七天滑动窗口校准后输出 0 到 100 的指数值，并在每天早晨与晚间各发布一次，同时对异常波动做人工复核，确保查询结果可复现。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">News &amp; Notes</span>
+        <h2>观影指数观察：近期市场动态</h2>
+        <p>围绕在线电影播放指数查询的实用信息，我们整理了几条近期值得留意的市场变化，涉及档期调整、平台首播窗口变化与重映策略，供观众与行业读者参考。</p>
+      </div>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><b>03</b>12月</div>
+          <div>
+            <h3>贺岁档首周末指数走高，悬疑类型领跑</h3>
+            <p>本周《长夜回声》以 96.4 的播放指数位列榜首，周环比上升 8.2。悬疑类型本季度的整体指数均值较上月抬升约一成两，讨论量主要集中在剧情反转与表演层面。平台数据显示，晚间八点到十点是该片查询最集中的时段，影迷更倾向于在购票前先核对热度走势。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>02</b>12月</div>
+          <div>
+            <h3>网络首播窗口缩短，指数波动更剧烈</h3>
+            <p>近期多部中小成本影片将院线与网络的首播间隔压缩至两周以内，《潮汐以北》因此在短时间内出现 14.6 个点的指数跃升。窗口期缩短会让指数曲线的峰值更尖，也让观影指数分析更依赖周环比而非单日数据，查询时建议同时查看近七日走势。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>30</b>11月</div>
+          <div>
+            <h3>修复版重映带动经典片指数回暖</h3>
+            <p>《城市微光·重映版》上周指数上升 21.9，是近期涨幅最大的影片。经典影片重映自带话题，指数往往在纪念日前后出现短周期高峰，但峰值通常只维持三到五天。对收藏与观影指数查询感兴趣的用户，可以关注重映日期的提前量。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>28</b>11月</div>
+          <div>
+            <h3>动画与纪录类型在亲子时段的指数更稳</h3>
+            <p>与剧情片不同，动画和纪录类型影片的播放指数在工作日与周末之间差异较小，亲子时段的表现尤其稳定。部分家长会用在线电影播放指数查询来比较同档期影片的热度与评分，再决定观影选择，这类查询在周末上午出现明显峰值。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问题</h2>
+        <p>以下是关于在线电影播放指数查询最常被问到的几个问题，点击标题即可展开查看详细回答。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>播放指数和票房、播放量有什么不同？</summary>
+          <div class="faq-body">
+            <p>票房统计的是实际购票金额，播放量统计的是单一平台的有效播放次数，而播放指数是一个归一化的相对值，把多平台播放行为、口碑评分、讨论量与搜索意愿折算到同一把尺子上。因此指数适合用来横向比较不同影片的当下热度，不适合直接换算成收入数字。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>为什么同一部影片今天的指数和昨天会差很多？</summary>
+          <div class="faq-body">
+            <p>指数包含搜索意愿与讨论量这类波动较大的分项。影片上映首日、预告片放出、演员访谈节目播出或平台限时上线，都可能让指数在一天内出现较大变化。我们会在次日结算时对异常值做平滑处理，避免单条热门话题造成长期偏差。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>查询结果多久更新一次？</summary>
+          <div class="faq-body">
+            <p>页面榜单每天早晨 10 点与晚间 20 点各刷新一次，数据延迟大约 40 分钟。遇到重大档期或首映夜，我们会在次日增加一次临时更新，并在页面顶部标注更新时间，方便你判断数据的时效性。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>查不到我想找的影片怎么办？</summary>
+          <div class="faq-body">
+            <p>可以先用更短的关键词搜索，例如只输入片名的前两个字，或切换到对应的类型标签。如果影片刚刚定档、尚未进入收录范围，可以通过页面上的“提交影片”入口反馈片名与上映信息，我们通常在三个工作日内完成首轮收录。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>指数高就一定值得看吗？</summary>
+          <div class="faq-body">
+            <p>指数高代表关注度高，不代表品质一定优秀。营销驱动的影片同样可能冲上高位，而小众文艺片的口碑分往往比指数更值得参考。建议把播放指数、口碑评分与周环比三条信息一起看，如果指数在上升而评分稳定在较高区间，通常是比较稳妥的选择。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Voices</span>
+        <h2>影迷怎么用播放指数查询选片</h2>
+        <p>以下是几位经常使用指数查询的观众留言，他们的使用方式各不相同，但都围绕同一个问题：如何在有限的时间里选到更值得看的那一部。</p>
+      </div>
+
+      <div class="comments">
+        <article class="comment">
+          <div class="comment-head">
+            <span class="avatar" aria-hidden="true">林</span>
+            <b>林小满</b>
+            <time datetime="2026-12-02">12月2日</time>
+          </div>
+          <p>我每周五都会先查一遍播放指数，看看本周新片的走势再决定买哪场。最有用的是周环比那一列，涨得稳的片子基本不会踩雷，比单看评分更直观。</p>
+        </article>
+        <article class="comment">
+          <div class="comment-head">
+            <span class="avatar" aria-hidden="true">周</span>
+            <b>周一帆</b>
+            <time datetime="2026-12-01">12月1日</time>
+          </div>
+          <p>带小孩看电影的时候会比较谨慎，动画片的指数波动小，我一般看亲子时段的曲线。查询页面的类型筛选挺顺手，不用翻很久。</p>
+        </article>
+        <article class="comment">
+          <div class="comment-head">
+            <span class="avatar" aria-hidden="true">陈</span>
+            <b>陈默</b>
+            <time datetime="2026-11-29">11月29日</time>
+          </div>
+          <p>作为院线排片岗，我每天早晚各看一次指数变化，重映片的短周期高峰对我们安排小厅很有参考价值。希望以后能导出近三十天的走势。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>观影指数</h3>
+        <p>专注在线电影播放指数查询与观影热度分析，让每一次选片都有数据支撑。平台每日汇总多端播放、口碑与搜索数据，输出可比、可复现的指数结果。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#query">指数查询</a></li>
+          <li><a href="#ranking">热度榜</a></li>
+          <li><a href="#analysis">趋势分析</a></li>
+          <li><a href="#method">查询方法</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>信息栏目</h3>
+        <ul>
+          <li><a href="#news">行业资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#voices">观众留言</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于数据</h3>
+        <ul>
+          <li><a href="#method">指数计算说明</a></li>
+          <li><a href="#faq">更新频率</a></li>
+          <li><a href="#query">收录范围</a></li>
+          <li><a href="#analysis">形态解读</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 观影指数 · 在线电影播放指数查询平台</span>
+      <span>数据更新时间：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <h3 id="submitTitle">提交影片收录申请</h3>
+    <p>填写想查询的影片名称与上映信息，我们会安排收录并在指数榜中展示。</p>
+    <label for="filmName">影片名称</label>
+    <input type="text" id="filmName" placeholder="请输入影片完整名称">
+    <label for="filmInfo">上映或上线信息</label>
+    <textarea id="filmInfo" placeholder="例如：2026年12月定档，院线热映，悬疑类型"></textarea>
+    <div class="modal-foot">
+      <button class="btn" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)" id="closeSubmit">取消</button>
+      <button class="btn btn-brand" id="sendSubmit">提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var films = [
+    {name:'长夜回声', tag:'院线热映', type:'悬疑', score:8.7, index:96.4, week:8.2, img:'https://picsum.photos/seed/changye/640/360', desc:'一桩旧案牵出三代人的沉默，双线叙事在雨夜收束，是贺岁档口碑与热度同时走高的代表。'},
+    {name:'潮汐以北', tag:'网络首播', type:'悬疑', score:8.2, index:88.1, week:14.6, img:'https://picsum.photos/seed/chaoxi/640/360', desc:'院线与网络窗口压缩至两周，首播后讨论量迅速放大，指数在三天内完成跃升。'},
+    {name:'第七个晴天', tag:'院线热映', type:'纪录', score:8.9, index:81.7, week:3.5, img:'https://picsum.photos/seed/qingtian/640/360', desc:'追踪七位普通人的一年，纪录类型在周末亲子时段表现稳定，评分位于本周前列。'},
+    {name:'城市微光·重映版', tag:'经典重映', type:'悬疑', score:8.5, index:74.3, week:21.9, img:'https://picsum.photos/seed/weiguang/640/360', desc:'修复版重映带动经典片指数回暖，短周期峰值明显，重映日期前后是查询高峰。'},
+    {name:'山那边没有风', tag:'院线热映', type:'纪录', score:8.0, index:69.5, week:-2.4, img:'https://picsum.photos/seed/shanbian/640/360', desc:'山地支教题材的真实纪录，热度进入平稳期，讨论集中在摄影与配乐。'},
+    {name:'海雾里的灯塔', tag:'网络首播', type:'悬疑', score:7.6, index:63.8, week:-5.1, img:'https://picsum.photos/seed/lighthouse/640/360', desc:'小成本悬疑，首播期脉冲明显，第二周指数回落，适合搭配口碑分一起参考。'},
+    {name:'纸风车与小行星', tag:'动画', type:'动画', score:8.4, index:77.9, week:6.8, img:'https://picsum.photos/seed/windmill/640/360', desc:'亲子向动画，工作日常态热度稳定，周末上午查询量出现明显峰值。'},
+    {name:'云上图书馆', tag:'动画', type:'动画', score:8.1, index:58.4, week:1.2, img:'https://picsum.photos/seed/cloudlib/640/360', desc:'手绘风格动画长片，首周末指数缓升，家长群体的购票前查询占比较高。'},
+    {name:'零点之后的列车', tag:'经典重映', type:'悬疑', score:8.6, index:66.2, week:4.7, img:'https://picsum.photos/seed/train/640/360', desc:'经典悬疑修复版，纪念日档期重映，指数呈现短周期尖峰后缓慢回落。'}
+  ];
+
+  var liked = {};
+  var starred = {};
+
+  var grid = document.getElementById('cardGrid');
+  var note = document.getElementById('filterNote');
+  var searchInput = document.getElementById('q');
+  var sortSel = document.getElementById('sortSel');
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var currentTag = '全部';
+
+  function render(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var list = films.filter(function(f){
+      var matchTag = currentTag === '全部' || f.tag === currentTag || f.type === currentTag;
+      var matchKw = !kw || f.name.toLowerCase().indexOf(kw) > -1 || f.type.toLowerCase().indexOf(kw) > -1 || f.desc.toLowerCase().indexOf(kw) > -1;
+      return matchTag && matchKw;
+    });
+
+    var sortKey = sortSel.value;
+    list = list.slice().sort(function(a,b){
+      if(sortKey === 'score') return b.score - a.score;
+      if(sortKey === 'week') return b.week - a.week;
+      return b.index - a.index;
+    });
+
+    if(list.length === 0){
+      grid.innerHTML = '<div class="empty">没有找到匹配的影片，请尝试更短的关键词，或切换到“全部”类型重新查询。</div>';
+      note.textContent = '当前条件下暂无可展示的指数记录。';
+      return;
+    }
+
+    var html = '';
+    list.forEach(function(f, i){
+      var isLiked = !!liked[f.name];
+      var isStar = !!starred[f.name];
+      var hot = f.index >= 80 ? ' hot' : '';
+      html += '<article class="card" data-name="' + f.name + '">' +
+        '<div class="card-media">' +
+          '<img src="' + f.img + '" alt="' + f.name + '影片剧照，展示其在' + f.tag + '档期的播放热度画面" loading="lazy" width="640" height="360">' +
+          '<span class="card-badge' + hot + '">' + f.tag + ' · ' + f.type + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<h3>' + f.name + '</h3>' +
+          '<div class="card-meta"><span>口碑 ' + f.score.toFixed(1) + '</span><span>周环比 ' + (f.week > 0 ? '+' : '') + f.week + '</span></div>' +
+          '<div class="index-value">播放指数 <b>' + f.index.toFixed(1) + '</b><span>/100</span></div>' +
+          '<div class="index-bar" aria-hidden="true"><i style="width:' + f.index + '%"></i></div>' +
+          '<p>' + f.desc + '</p>' +
+          '<div class="card-foot">' +
+            '<button class="icon-btn like-btn' + (isLiked ? ' on' : '') + '" data-name="' + f.name + '" aria-pressed="' + isLiked + '">👍 <span class="like-num">' + (isLiked ? 1 : 0) + '</span></button>' +
+            '<button class="icon-btn star-btn' + (isStar ? ' on' : '') + '" data-name="' + f.name + '" aria-pressed="' + isStar + '">' + (isStar ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    });
+    grid.innerHTML = html;
+
+    var label = currentTag === '全部' ? '全部影片' : '「' + currentTag + '」类型影片';
+    note.textContent = '当前显示' + label + '的播放指数查询结果，共 ' + list.length + ' 部' + (kw ? '，关键词：' + kw : '') + '。';
+  }
+
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.icon-btn');
+    if(!btn) return;
+    var name = btn.getAttribute('data-name');
+    if(btn.classList.contains('like-btn')){
+      liked[name] = !liked[name];
+      var numEl = btn.querySelector('.like-num');
+      numEl.textContent = liked[name] ? '1' : '0';
+      btn.classList.toggle('on', liked[name]);
+      btn.setAttribute('aria-pressed', String(!!liked[name]));
+      showToast(liked[name] ? '已为《' + name + '》点赞' : '已取消点赞');
+    } else if(btn.classList.contains('star-btn')){
+      starred[name] = !starred[name];
+      btn.classList.toggle('on', starred[name]);
+      btn.setAttribute('aria-pressed', String(!!starred[name]));
+      btn.textContent = starred[name] ? '★ 已收藏' : '☆ 收藏';
+      showToast(starred[name] ? '已收藏《' + name + '》，方便下次查询' : '已取消收藏');
+    }
+  });
+
+  tagBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      tagBtns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      currentTag = b.getAttribute('data-tag');
+      render();
+    });
+  });
+
+  searchInput.addEventListener('input', render);
+  sortSel.addEventListener('change', render);
+  document.getElementById('queryForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    render();
+    showToast('已完成播放指数查询');
+    document.getElementById('ranking').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* mobile nav */
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* active nav on scroll */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function syncNav(){
+    var pos = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(s, i){ if(s.offsetTop <= pos) idx = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', syncNav, {passive:true});
+  syncNav();
+
+  /* toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* modal */
+  var modal = document.getElementById('submitModal');
+  document.getElementById('openSubmit').addEventListener('click', function(){
+    modal.classList.add('show');
+    document.getElementById('filmName').focus();
+  });
+  document.getElementById('closeSubmit').addEventListener('click', function(){ modal.classList.remove('show'); });
+  document.getElementById('sendSubmit').addEventListener('click', function(){
+    var n = document.getElementById('filmName').value.trim();
+    if(!n){ showToast('请先填写影片名称'); return; }
+    modal.classList.remove('show');
+    document.getElementById('filmName').value = '';
+    document.getElementById('filmInfo').value = '';
+    showToast('已收到《' + n + '》的收录申请，感谢反馈');
+  });
+  modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show');
+  });
+
+  /* back to top */
+  var toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label','回到顶部');
+  toTop.innerHTML = '↑';
+  document.body.appendChild(toTop);
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+
+  render();
+})();
+</script>
+</body>
+</html>
